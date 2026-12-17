@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SI-TAMU DPRD Kota Cirebon | Buku Tamu &amp; Pengajuan Audiensi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 42 C14 42 16 35 24 35 C30 35 33 38 38 38 C44 38 47 33 54 33" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" opacity="0.68" />
+            <path d="M10 49 C18 49 20 43 28 43 C35 43 38 46 44 46 C50 46 53 42 57 42" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" opacity="0.58" />
+            <path d="M44 16 C35 12 24 16 20 26 C17 34 21 43 29 46 L25 52 L32 50 L36 54 L35 47 C29 44 26 37 28 30 C30 23 37 20 44 22 Z" fill="#f59e0b" stroke="#fde68a" stroke-width="1.4" stroke-linejoin="round" />
+            <circle cx="41" cy="18.5" r="1.4" fill="#0c1e4a" />
+            <path d="M44 17 C50 13 55 14 58 18" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M44 20 C51 18 55 21 57 25" stroke="#fbbf24" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M23 23 L29 26 M20 30 L27 31 M21 37 L28 36 M24 43 L30 41" stroke="#0c1e4a" stroke-width="1.3" stroke-linecap="round" opacity="0.78" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>
+            SI-TAMU DPRD
+            <span class="brand-city-pill">Kota Cirebon</span>
+          </h1>
+          <p>Sekretariat Dewan Perwakilan Rakyat Daerah Kota Cirebon</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <nav class="nav-links" aria-label="Navigasi Tamu">
+          <a href="index.html" class="nav-link active">Buku Tamu</a>
+          <a href="admin.html" class="nav-link nav-link-subtle">Portal Admin</a>
+        </nav>
+        <span id="modeBadge" class="mode-badge">Memuat...</span>
+      </div>
+    </div>
+  </header>
+  <div class="mega-mendung-strip no-print" aria-hidden="true"></div>
+
+  <main class="container-narrow">
+    <section class="guest-hero no-print">
+      <div class="guest-hero-top">
+        <div>
+          <h2>Formulir Buku Tamu &amp; Pengajuan Audiensi</h2>
+          <p>Selamat datang di Sekretariat DPRD Kota Cirebon. Silakan isi data kunjungan Anda untuk verifikasi dan penjadwalan resmi.</p>
+        </div>
+        <div class="ticket-preview-pill" id="previewTicketBadge">Tiket: TM-YYYYMMDD-001</div>
+      </div>
+    </section>
+
+    <div id="formAlert" class="alert alert-error no-print" role="alert"></div>
+
+    <!-- Form Registrasi -->
+    <section id="formSection" class="card no-print">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Identitas &amp; Keperluan Kunjungan</h3>
+          <p class="card-subtitle">Kolom bertanda <span class="required-mark">*</span> wajib diisi oleh pengunjung.</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <form id="guestForm" novalidate>
+          <div class="form-grid two-col">
+            <!-- 1. Jenis Kunjungan -->
+            <div class="form-group full">
+              <label class="form-label">1. Jenis Kunjungan <span class="required-mark">*</span></label>
+              <div class="radio-cards" id="jenisKunjunganGroup">
+                <label class="radio-card selected">
+                  <input type="radio" name="jenis_kunjungan" value="Tamu Umum" checked />
+                  <span>
+                    <span class="radio-card-title">Tamu Umum</span>
+                    <span class="radio-card-desc">Kunjungan perseorangan atau konsultasi umum.</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="jenis_kunjungan" value="Kunjungan Kerja (Kunker)" />
+                  <span>
+                    <span class="radio-card-title">Kunjungan Kerja (Kunker)</span>
+                    <span class="radio-card-desc">Rombongan instansi/legislatif dari daerah lain.</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="jenis_kunjungan" value="Audiensi / Penyampaian Aspirasi" />
+                  <span>
+                    <span class="radio-card-title">Audiensi / Penyampaian Aspirasi</span>
+                    <span class="radio-card-desc">Penyampaian aspirasi warga/komunitas (wajib surat).</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 2. Nama Lengkap -->
+            <div class="form-group">
+              <label for="namaLengkap" class="form-label">2. Nama Lengkap <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="namaLengkap"
+                name="nama_lengkap"
+                class="form-control"
+                placeholder="Contoh: Ahmad Fauzi, S.H."
+                required
+              />
+            </div>
+
+            <!-- 3. Asal Instansi / Komunitas / Masyarakat -->
+            <div class="form-group">
+              <label for="asalInstansi" class="form-label">3. Asal Instansi / Komunitas / Masyarakat <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="asalInstansi"
+                name="asal_instansi"
+                class="form-control"
+                placeholder="Contoh: Paguyuban Warga Kejaksan / Instansi"
+                required
+              />
+            </div>
+
+            <!-- 4. Nomor WhatsApp -->
+            <div class="form-group">
+              <label for="noWa" class="form-label">4. Nomor WhatsApp <span class="required-mark">*</span></label>
+              <input
+                type="tel"
+                id="noWa"
+                name="no_wa"
+                class="form-control"
+                inputmode="numeric"
+                placeholder="Contoh: 081234567890"
+                required
+              />
+              <span class="form-hint">Masukkan angka saja (contoh: 0812xxxx atau 62812xxxx).</span>
+            </div>
+
+            <!-- 5. Tujuan Bagian / AKD -->
+            <div class="form-group">
+              <label for="tujuan" class="form-label">5. Tujuan Bagian / AKD <span class="required-mark">*</span></label>
+              <select id="tujuan" name="tujuan" class="form-control" required>
+                <option value="">-- Pilih Tujuan Bagian / AKD --</option>
+                <option value="Pimpinan DPRD">Pimpinan DPRD</option>
+                <option value="Komisi I">Komisi I</option>
+                <option value="Komisi II">Komisi II</option>
+                <option value="Komisi III">Komisi III</option>
+                <option value="Komisi IV">Komisi IV</option>
+                <option value="Sekretaris DPRD (Sekwan)">Sekretaris DPRD (Sekwan)</option>
+                <option value="Bagian Umum &amp; Keuangan">Bagian Umum &amp; Keuangan</option>
+                <option value="Bagian Persidangan &amp; Perundang-undangan">Bagian Persidangan &amp; Perundang-undangan</option>
+                <option value="Bagian Humas &amp; Protokol">Bagian Humas &amp; Protokol</option>
+              </select>
+            </div>
+
+            <!-- 6. Jumlah Peserta (Otomatis muncul untuk Kunker / Audiensi) -->
+            <div class="form-group full" id="jumlahPesertaGroup" style="display: none;">
+              <label for="jumlahPeserta" class="form-label">6. Jumlah Peserta <span class="required-mark">*</span></label>
+              <input
+                type="number"
+                id="jumlahPeserta"
+                name="jumlah_peserta"
+                class="form-control"
+                min="1"
+                max="500"
+                value="1"
+                placeholder="Masukkan jumlah peserta rombongan"
+              />
+              <span class="form-hint">Diperlukan untuk persiapan ruang rapat dan protokol penerimaan DPRD Kota Cirebon.</span>
+            </div>
+
+            <!-- 7. Keperluan / Topik Aspirasi -->
+            <div class="form-group full">
+              <label for="keperluan" class="form-label">7. Keperluan / Topik Aspirasi <span class="required-mark">*</span></label>
+              <textarea
+                id="keperluan"
+                name="keperluan"
+                class="form-control"
+                placeholder="Jelaskan maksud kunjungan, topik pembahasan, atau aspirasi yang akan disampaikan..."
+                required
+              ></textarea>
+            </div>
+
+            <!-- 8. Upload Surat Permohonan / Pengantar -->
+            <div class="form-group full">
+              <label for="suratFile" class="form-label">
+                8. Upload Surat Permohonan / Pengantar
+                <span id="suratRequiredMark" class="required-mark" style="display: none;">*</span>
+                <span id="suratOptionalNote" class="form-hint" style="font-weight: 400;">(Opsional untuk Tamu Umum/Kunker, wajib untuk Audiensi)</span>
+              </label>
+              <div class="file-upload-box">
+                <input
+                  type="file"
+                  id="suratFile"
+                  name="surat_file"
+                  accept=".pdf,.jpg,.jpeg,.png"
+                />
+                <div class="form-hint" style="margin-top: 0.45rem;">
+                  Format diterima: <strong>PDF, JPG, JPEG, PNG</strong> &bull; Ukuran maksimal: <strong>5 MB</strong>.
+                </div>
+                <div id="fileMetaPreview" class="file-meta-preview"></div>
+              </div>
+            </div>
+
+            <div class="form-group full" style="margin-top: 0.35rem;">
+              <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+                Kirim Registrasi Kunjungan
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Kartu Bukti Registrasi (Setelah Submit Berhasil) -->
+    <section id="receiptSection" class="receipt-card" aria-live="polite">
+      <div class="receipt-header">
+        <div class="receipt-check" aria-hidden="true">&#10003;</div>
+        <h2 style="margin: 0; color: var(--navy-900); font-size: 1.2rem;">Registrasi Kunjungan Berhasil</h2>
+        <p style="margin: 0.25rem 0 0; font-size: 0.86rem; color: var(--text-muted);">
+          Simpan atau tunjukkan bukti tiket berikut kepada petugas resepsionis Sekretariat DPRD Kota Cirebon.
+        </p>
+        <div class="receipt-ticket" id="receiptTicketCode">TM-20261214-001</div>
+      </div>
+
+      <div class="receipt-details" id="receiptDetails"></div>
+
+      <div class="alert alert-info visible" style="margin-bottom: 0;">
+        Status awal kunjungan Anda adalah <strong>Menunggu</strong>. Petugas Humas &amp; Protokol DPRD Kota Cirebon akan menghubungi Anda melalui WhatsApp untuk konfirmasi jadwal.
+      </div>
+
+      <div class="receipt-actions no-print">
+        <button type="button" id="printReceiptBtn" class="btn btn-outline">
+          Cetak / Simpan Bukti
+        </button>
+        <button type="button" id="newGuestBtn" class="btn btn-gold" style="margin-left: auto;">
+          Isi Formulir Baru
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer no-print">
+    <div><strong>Sekretariat DPRD Kota Cirebon</strong> &bull; Jl. Siliwangi No. 109, Kejaksan, Kota Cirebon</div>
+    <div style="margin-top: 0.2rem;">Terinspirasi oleh kearifan lokal Batik Mega Mendung &amp; Udang Cirebon.</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/tamu.js"></script>
+</body>
+</html>
