@@ -107,9 +107,18 @@
   }
 
   async function refreshPreviewTicket() {
-    currentPreviewTicketId = await svc.previewNextVisitId();
-    previewTicketBadge.textContent = `Tiket: ${currentPreviewTicketId}`;
-    updateFilePreview();
+    try {
+      currentPreviewTicketId = await svc.previewNextVisitId();
+      previewTicketBadge.textContent = `Tiket: ${currentPreviewTicketId}`;
+      updateFilePreview();
+    } catch (err) {
+      currentPreviewTicketId = "";
+      previewTicketBadge.textContent = "Tiket dibuat saat pengiriman";
+      updateFilePreview();
+      if (formSection.style.display !== "none") {
+        showAlert(err.message || "Tidak dapat menghubungi server.");
+      }
+    }
   }
 
   function renderReceipt(record) {

@@ -267,7 +267,6 @@
 
     revokeActivePreviewUrl();
     suratModalTitle.textContent = `Lampiran Surat - ${record.id_kunjungan}`;
-    downloadSuratLink.href = record.surat_url;
     downloadSuratLink.setAttribute("download", record.surat_nama_file || `${record.id_kunjungan}.pdf`);
 
     const isPdf =
@@ -278,32 +277,40 @@
     suratModalBody.innerHTML = `<div class="empty-state">Memuat pratinjau dokumen...</div>`;
     suratModal.classList.add("open");
 
-    if (isPdf) {
-      let frameSrc = record.surat_url;
-      if (frameSrc.startsWith("data:application/pdf")) {
-        try {
+    try {
+      let fileUrl = record.surat_url;
+      if (!fileUrl.startsWith("data:")) {
+        const blob = await svc.apiFetchBlob(fileUrl);
+        activePreviewObjectUrl = URL.createObjectURL(blob);
+        fileUrl = activePreviewObjectUrl;
+      }
+      downloadSuratLink.href = fileUrl;
+
+      if (isPdf) {
+        let frameSrc = fileUrl;
+        if (frameSrc.startsWith("data:application/pdf")) {
           const response = await fetch(frameSrc);
           const blob = await response.blob();
           activePreviewObjectUrl = URL.createObjectURL(blob);
           frameSrc = activePreviewObjectUrl;
           downloadSuratLink.href = activePreviewObjectUrl;
-        } catch (err) {
-          // Fallback ke DataURL langsung
         }
+        suratModalBody.innerHTML = `
+          <div style="margin-bottom:0.6rem;font-size:0.84rem;color:var(--text-muted);">
+            Nama file arsip: <strong>${svc.escapeHtml(record.surat_nama_file)}</strong>
+          </div>
+          <iframe class="preview-frame" src="${svc.escapeHtml(frameSrc)}" title="Pratinjau Surat PDF"></iframe>
+        `;
+      } else {
+        suratModalBody.innerHTML = `
+          <div style="margin-bottom:0.6rem;font-size:0.84rem;color:var(--text-muted);">
+            Nama file arsip: <strong>${svc.escapeHtml(record.surat_nama_file)}</strong>
+          </div>
+          <img class="preview-image" src="${svc.escapeHtml(fileUrl)}" alt="Lampiran surat ${svc.escapeHtml(record.nama_lengkap)}" />
+        `;
       }
-      suratModalBody.innerHTML = `
-        <div style="margin-bottom:0.6rem;font-size:0.84rem;color:var(--text-muted);">
-          Nama file arsip: <strong>${svc.escapeHtml(record.surat_nama_file)}</strong>
-        </div>
-        <iframe class="preview-frame" src="${svc.escapeHtml(frameSrc)}" title="Pratinjau Surat PDF"></iframe>
-      `;
-    } else {
-      suratModalBody.innerHTML = `
-        <div style="margin-bottom:0.6rem;font-size:0.84rem;color:var(--text-muted);">
-          Nama file arsip: <strong>${svc.escapeHtml(record.surat_nama_file)}</strong>
-        </div>
-        <img class="preview-image" src="${svc.escapeHtml(record.surat_url)}" alt="Lampiran surat ${svc.escapeHtml(record.nama_lengkap)}" />
-      `;
+    } catch (err) {
+      suratModalBody.innerHTML = `<div class="empty-state" style="color:#dc2626;">${svc.escapeHtml(err.message || "Gagal memuat lampiran.")}</div>`;
     }
   }
 

@@ -1,1 +1,7 @@
 backend/node_modules/
+backend/.env
+backend/.dev.vars
+.dev.vars
+.wrangler/
+backend/data/
+/node_modules/

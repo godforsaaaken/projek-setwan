@@ -1,14 +1,9 @@
 /**
  * SI-TAMU DPRD KOTA CIREBON
- * Konfigurasi Aplikasi, Koneksi REST API Backend & Fallback Mode (localStorage)
+ * Konfigurasi Aplikasi, REST API Cloudflare & Fallback Mode (localStorage)
  * -------------------------------------------------------------------------------
- * Lapisan service frontend. Semua akses data dilakukan ke REST API backend
- * (backend/server.js) — frontend TIDAK lagi mengakses Supabase secara langsung.
- *
- * Isi API_BASE_URL (mis. "http://localhost:3000/api") jika backend sudah
- * berjalan. Jika dibiarkan kosong (""), sistem otomatis berjalan dalam
- * Fallback Mode menggunakan localStorage + konversi file ke DataURL
- * dengan 3 data dummy awal.
+ * Semua akses data produksi dilakukan ke REST API Worker. D1 dan R2 tidak
+ * pernah diakses langsung oleh browser.
  */
 
 (function (global) {
@@ -19,9 +14,9 @@
     INSTANSI_ALAMAT: "Jl. Siliwangi No. 109, Kebonbaru, Kec. Kejaksan, Kota Cirebon, Jawa Barat 45121",
     INSTANSI_KONTAK: "Telp. (0231) 202278 • Pos-el: sekretariat.dprd@cirebonkota.go.id",
 
-    // Alamat dasar REST API backend. Contoh: "http://localhost:3000/api"
-    // Kosongkan ("") untuk menjalankan Fallback Mode (localStorage, demo).
-    API_BASE_URL: "",
+    // Same-origin API for Cloudflare Workers and the local Express demo server.
+    // Opening the files directly keeps the localStorage demo mode available.
+    API_BASE_URL: global.location.protocol === "file:" ? "" : "/api",
 
     // Kunci penyimpanan token sesi admin (dipakai bersama js/auth.js)
     ADMIN_TOKEN_KEY: "si_tamu_cirebon_admin_token_v1",
@@ -214,6 +209,26 @@
     return payload;
   }
 
+  async function apiFetchBlob(path) {
+    const headers = {};
+    const token = getAdminToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
+
+    const resp = await fetch(SI_TAMU_CONFIG.API_BASE_URL.trim() + path, { headers });
+    if (!resp.ok) {
+      let payload = null;
+      try {
+        payload = await resp.json();
+      } catch (err) {
+        payload = null;
+      }
+      throw new Error(
+        (payload && payload.error) || `Unduhan file gagal (HTTP ${resp.status}).`
+      );
+    }
+    return resp.blob();
+  }
+
   // ---------------------------------------------------------------------------
   // Fallback Mode: penyimpanan localStorage
   // ---------------------------------------------------------------------------
@@ -327,13 +342,9 @@
 
   async function previewNextVisitId() {
     if (!isFallbackMode()) {
-      try {
-        const payload = await apiFetch("/visits/next-id");
-        if (payload && payload.nextId) return payload.nextId;
-      } catch (err) {
-        // Gagal menghubungi server: tampilkan format default saja.
-        return computeNextVisitId([], new Date());
-      }
+      const payload = await apiFetch("/visits/next-id");
+      if (payload && payload.nextId) return payload.nextId;
+      throw new Error("Server tidak mengembalikan nomor tiket berikutnya.");
     }
     const records = isFallbackMode() ? readLocalRecords() : [];
     return computeNextVisitId(records, new Date());
@@ -491,6 +502,7 @@
     getAdminToken,
     setAdminToken,
     apiFetch,
+    apiFetchBlob,
     getAllGuests,
     previewNextVisitId,
     createGuest,
